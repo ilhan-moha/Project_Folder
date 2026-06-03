@@ -23,7 +23,7 @@ def add_task(title, description, due_date):
 # Implement mark_task_as_complete function
 def mark_task_as_complete(index, tasks=tasks):
     try:
-        idx = int(index)
+        idx = int(index) -1
         if 0 <= idx < len(tasks):
             tasks[idx]["completed"] = True
             print("Task marked as complete!")
@@ -31,7 +31,7 @@ def mark_task_as_complete(index, tasks=tasks):
         else:
             print("Invalid task index.")
     except ValueError:
-        print("Invalid task index. Please enter a valid integer.")
+        print("Invalid task index.")
         return False
 
 # Implement view_pending_tasks function
@@ -52,6 +52,4 @@ def calculate_progress(tasks=tasks):
     if total == 0:
       return 0.0
     completed_count = sum(1 for task in tasks if task["completed"])
-    progress = (completed_count / total) * 100
-    print(f"Progress: {progress:.2f}%")
-    return progress
+    return (completed_count / total) * 100

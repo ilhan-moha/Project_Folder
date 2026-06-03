@@ -1,8 +1,9 @@
 from datetime import datetime
 
 def validate_task_title(title):
-    if isinstance(title, str) and title.strip() != "":
+    if isinstance(title, str) and len(title.strip()) > 0:
         return True
+
     print("Invalid task title. It cannot be empty.")
     return False
     
@@ -16,6 +17,6 @@ def validate_due_date(due_date):
     try:
         datetime.strptime(due_date, "%Y-%m-%d")
         return True
-    except ValueError:
+    except ValueError as e:
         print("Invalid due date format. Use YYYY-MM-DD.")
         return False
